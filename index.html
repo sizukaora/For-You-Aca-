@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Special Message</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      overflow: hidden;
+      color: white;
+    }
+
+    /* Background animasi bintang */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveBg 60s linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes moveBg {
+      from { transform: translate(0,0); }
+      to { transform: translate(-500px,-500px); }
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+      max-width: 700px;
+      padding: 30px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    #text {
+      font-size: 22px;
+      line-height: 1.6;
+      min-height: 100px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      background: white;
+      margin-left: 5px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% {opacity: 1;}
+      25%, 75% {opacity: 0;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>💌 Sebuah Pesan</h1>
+    <div id="text"></div><span class="cursor"></span>
+  </div>
+
+  <!-- Musik -->
+  <audio id="music" autoplay loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const message = "Hallo ca , gimna kabarmu sekarang, oiya untuk mengawali kalimatku ini aku mau bilang, \n sorry ya kadang aku muncul tiba2 dan aku cuma takut kamu ngerasa keganggu atau keusik atas chatku ini, \nbut I just wanna know how you’re doing sometimes,\ngimna hari harimu kemaren dan sekrang caa, aku yakin kamu happy ya walau pasti ada capenya juga si hehe....\nemm kayanya cukup segini dulu deh tiba2 ngeblank otaku wkwkwk,\n Have a Great Da. Acaa🌷͙💐.";
+
+    let i = 0;
+    let speed = 50;
+
+    function typeWriter() {
+      if (i < message.length) {
+        let textEl = document.getElementById("text");
+
+        if (message.charAt(i) === "\n") {
+          textEl.innerHTML += "<br>";
+        } else {
+          textEl.innerHTML += message.charAt(i);
+        }
+
+        i++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    // Start otomatis saat buka
+    window.onload = () => {
+      typeWriter();
+
+      // trick supaya autoplay jalan di beberapa browser
+      const music = document.getElementById("music");
+      music.play().catch(() => {
+        document.body.addEventListener('click', () => music.play(), { once: true });
+      });
+    }
+  </script>
+
+</body>
+</html>
